@@ -14,16 +14,15 @@ sudo systemctl restart piaware dump1090-fa
 ---
 ### 1 b) Configuration if you installed piaware/dump1090-fa via apt-get package
 
-**piaware per default expects an open beast port on 30005, so don't change the piaware configuration.**
-(If you already had something different configured, use these options:
+
 ```
 sudo piaware-config receiver-type rtlsdr
 sudo piaware-config receiver-host localhost
 sudo piaware-config receiver-port 30005
+sudo systemctl restart piaware
 ```
-)
 
-dump1090-fa configuration in the file `/etc/default/dump1090-fa` needs to be changed though, open it via a text editor for example like this:
+dump1090-fa configuration in the file `/etc/default/dump1090-fa` needs to be changed, open it via a text editor, for example like this:
 ```
 sudo nano /etc/default/dump1090-fa
 ```
@@ -52,7 +51,7 @@ Use Beast as the protocol and 30005 as port.
 ### 2 Download airspy_adsb
 ```
 cd
-mkdir airspy
+mkdir -p airspy
 cd airspy
 wget -O airspy.tgz http://airspy.com/downloads/airspy_adsb-linux-arm.tgz
 tar xzf airspy.tgz
