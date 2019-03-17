@@ -73,7 +73,7 @@ Documentation=https://discussions.flightaware.com/t/howto-airspy-mini-piaware-du
 
 [Service]
 EnvironmentFile=/etc/default/airspy_adsb
-ExecStart=/usr/local/bin/airspy_adsb $NET $OPTIONS $G $GAIN $M $SAMPLE_RATE
+ExecStart=/usr/local/bin/airspy_adsb $OPTIONS $NET $G $GAIN $M $SAMPLE_RATE
 Restart=always
 StandardOutput=syslog
 StandardError=syslog
@@ -99,7 +99,7 @@ Paste this and modify it as needed:
 GAIN=21
 
 #other options
-OPTIONS= -f 1 -p
+OPTIONS= -v -f 1 -p
 
 #sample rate can be 12 or 20, 20 may not work depending on the system
 SAMPLE_RATE=12
