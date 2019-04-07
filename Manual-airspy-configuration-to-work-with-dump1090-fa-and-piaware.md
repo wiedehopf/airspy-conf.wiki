@@ -148,7 +148,7 @@ Restart airspy_adsb with
 Sample command line to start airpsy_adsb:
 (for example if you don't use systemd and couldn't use step 3)
 ```
-sudo nice -n -19 -- /usr/local/bin/airspy_adsb -l 29999:beast -c localhost:30104:beast -m 12 -f 1 -p -g 21
+sudo nice -n -19 -- /usr/local/bin/airspy_adsb -l 29999:beast -c localhost:30104:beast -v -m 12 -f 1 -g 21
 ```
 Add `-b` to enable the bias tee if necessary.
 Adjust the gain by changing the number after `-g`.
