@@ -58,9 +58,17 @@ Use Beast as the protocol and 30005 as port.
 cd
 mkdir -p airspy
 cd airspy
-wget -O airspy.tgz http://airspy.com/downloads/airspy_adsb-linux-arm.tgz
+wget -O airspy.tgz https://airspy.com/downloads/airspy_adsb-linux-arm.tgz
 tar xzf airspy.tgz
 sudo cp airspy_adsb /usr/local/bin/
+```
+
+Note that if you are not running on a Raspberry Pi or another armhf platform (ARM 32 bit) you will need to download the correct version for your platform, for example for x86 it would be:
+```
+# 64 bit
+wget -O airspy.tgz https://airspy.com/downloads/airspy_adsb-linux-x86_64.tgz
+# 32 bit
+wget -O airspy.tgzhttps://airspy.com/downloads/airspy_adsb-linux-x86.tgz
 ```
 
 ---
