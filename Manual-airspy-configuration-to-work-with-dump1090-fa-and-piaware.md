@@ -1,6 +1,19 @@
 If you have questions about this guide, you should ask them in this thread:
 https://discussions.flightaware.com/t/howto-airspy-mini-and-airspy-r2-piaware-dump1090-fa-configuration/44343
 
+It's best to use dump1090-fa with this guide, in case it isn't yet installed, use these commands to install it:
+```
+wget http://flightaware.com/adsb/piaware/files/packages/pool/piaware/p/piaware-support/piaware-repository_3.6.3_all.deb
+sudo dpkg -i piaware-repository_3.6.3_all.deb
+
+sudo apt-get update
+sudo apt-get install dump1090-fa
+```
+If you already had dump1090-mutability installed run:
+```
+sudo apt-get purge dump1090-mutability
+```
+
 ---
 
 **Use either step 1 a) or option 1 b), not both.**
