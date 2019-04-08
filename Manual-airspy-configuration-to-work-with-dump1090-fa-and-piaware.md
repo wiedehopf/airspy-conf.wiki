@@ -54,8 +54,10 @@ Use Beast as the protocol and 30005 as port.
 
 ---
 ### 2 Download airspy_adsb
+
+#### a) Raspberry Pi or 32 bit Odroid:
+
 ```
-# Raspberry Pi or 32 bit Odroid:
 cd
 mkdir -p airspy
 cd airspy
@@ -64,9 +66,9 @@ tar xzf airspy.tgz
 sudo cp airspy_adsb /usr/local/bin/
 ```
 
-Note that if you are NOT running on a Raspberry Pi or another armhf platform (ARM 32 bit) you will need to download the correct version for your platform, for x86 it would be:
+#### b) x86 (Most desktop computers)
+
 ```
-# x86 (Most desktop computers)
 cd
 mkdir -p airspy
 cd airspy
