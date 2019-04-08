@@ -63,14 +63,20 @@ tar xzf airspy.tgz
 sudo cp airspy_adsb /usr/local/bin/
 ```
 
-Note that if you are not running on a Raspberry Pi or another armhf platform (ARM 32 bit) you will need to download the correct version for your platform, for example for x86 it would be:
+Note that if you are not running on a Raspberry Pi or another armhf platform (ARM 32 bit) you will need to download the correct version for your platform, for x86 it would be:
 ```
-# 64 bit
-wget -O airspy.tgz https://airspy.com/downloads/airspy_adsb-linux-x86_64.tgz
+cd
+mkdir -p airspy
+cd airspy
+
 # 32 bit
 wget -O airspy.tgzhttps://airspy.com/downloads/airspy_adsb-linux-x86.tgz
-```
+# 64 bit
+wget -O airspy.tgz https://airspy.com/downloads/airspy_adsb-linux-x86_64.tgz
 
+tar xzf airspy.tgz
+sudo cp airspy_adsb /usr/local/bin/
+```
 ---
 ### 3 Automatically starting airspy_adsb per systemd service:
 
