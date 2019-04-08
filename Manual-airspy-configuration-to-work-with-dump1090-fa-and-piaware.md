@@ -1,3 +1,6 @@
+If you have questions about this guide, you should ask them in this thread:
+https://discussions.flightaware.com/t/howto-airspy-mini-and-airspy-r2-piaware-dump1090-fa-configuration/44343
+
 **Use either step 1 a) or option 1 b), not both.**
 
 ---
