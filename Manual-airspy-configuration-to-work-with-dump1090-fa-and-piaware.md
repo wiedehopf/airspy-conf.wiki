@@ -174,7 +174,7 @@ Ctrl-x to exit, press y (yes) to save.
 
 Restart airspy_adsb with
 
-```systemctl restart airspy_adsb```
+```sudo systemctl restart airspy_adsb dump1090-fa```
 
  ----
 ### 5 Discussion of airspy_adsb options
