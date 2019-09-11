@@ -145,8 +145,9 @@ G=-g
 M=-m
 
 #network settings
-NET= -l 29999:beast -l 47806:asavr  -c localhost:30104:beast
+NET= -l 29999:beast -l 47806:asavr  -c localhost:30004:beast
 ```
+**If you are using the piaware sd-card image, remove `-c localhost:30004:beast` in the last line of the configuration.**
 Add `-b` to enable the bias tee if necessary.
 Adjust the gain by changing the number after `-g` .
 You don’t need to change any other options.
