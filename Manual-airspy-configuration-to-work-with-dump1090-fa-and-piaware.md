@@ -137,7 +137,14 @@ Paste this and modify it as needed:
 GAIN=21
 
 #other options
-OPTIONS= -v -f 1 -p
+#-f: error correction, only use 0 or 1, using a value larger than 1 produces bad data, feed services will block you
+#-v: leave it on, will provide messages to system log, read with sudo journalctl -u airspy_adsb
+#-x: dx mode, improves reception of weak messages, introduces bogus messages (opinion: not worth it)
+#-p: bit packing, reduces USB bandwidth but slightly increases CPU load. Not recommended in most cases.
+#-e: preamble filter sensitivity, values: 0.1 to 10.0 (higher values increase CPU load and can improve detection)                      
+#-w <whitelist_threshold>   Whitelist threshold: 1..10 (recommended: 3, default: 2)
+#-b: enable bias-t
+OPTIONS= -v -f 1
 
 #sample rate can be 12 or 20, 20 may not work depending on the system
 SAMPLE_RATE=12
@@ -169,6 +176,11 @@ Now airspy_adsb should be starting on boot.
 ----
 
 ### 4 Changing airspy_adsb options
+
+You can read up on the airspy_adsb options in it's help text:
+```
+airspy_adsb -h
+```
 
 If you want to change the airspy options edit the option file with the command
 
