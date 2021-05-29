@@ -134,28 +134,39 @@ sudo nano /etc/default/airspy_adsb
 ```
 Paste this and modify it as needed:
 ```
-#gain is 0 to 21, each step of gain is equivalent to about 3dB, so reduce in increments of 1 if 21 is too high
-GAIN=21
 
-#other options
-#-f: error correction, only use 0 or 1, using a value larger than 1 produces bad data, feed services will block you
+#gain is 0 to 21, each step of gain is equivalent to about 3dB, so reduce in increments of 1 if 21 is too high
+GAIN= 21
+
+#other options, append or remove from the line starting with OPTIONS=
+#-f: error correction bits, 0, 1 or 2: default and recommended is 1 for now.
+#    (-f 2 is not recommended at the moment when feeding FlightAware and maybe others
+#    as they have expressed concern about 2 bit error correction)
 #-v: leave it on, will provide messages to system log, read with sudo journalctl -u airspy_adsb
 #-x: dx mode, improves reception of weak messages, introduces bogus messages (opinion: not worth it)
 #-p: bit packing, reduces USB bandwidth but slightly increases CPU load. Not recommended in most cases.
-#-e: preamble filter sensitivity, values: 0.1 to 10.0 (higher values increase CPU load and can improve detection)                      
-#-w <whitelist_threshold>   Whitelist threshold: 1..10 (recommended: 3, default: 2)
-#-b: enable bias-t
+#-e: preamble filter sensitivity, values: 0.1 to 10.0 (higher values increase CPU load and can improve detection)
+#-w <whitelist_threshold>   Whitelist threshold: 1..10 (default: 3, lower not recommended due to bogus messages)
+#-b: enable bias-t (50 mA max according to specification, using it to power the rtl-sdr LNA is not recommended as the unit will run too hot)
+
 OPTIONS= -v -f 1
 
-#sample rate can be 12 or 20, 20 may not work depending on the system
-SAMPLE_RATE=12
+# please always check the following command for the options used by the current version:
+# airspy_adsb -h
+
+# sample rate can be 12 or 20, 20 may not work depending on the system
+# when using the Airspy Mini a sample rate of 20 MSPS is not officially supported and an extra heat sink attached to the metal case or active ventilation are recommended
+SAMPLE_RATE= 12
+
+# when using a sample rate of 20, check if MLAT is stable!
+# If MLAT isn't stable, 12 is the better choice and performance is similar in most cases.
+
+#network settings
+NET= -l 47787:beast -c localhost:30004:beast
 
 #don't change:
 G=-g
 M=-m
-
-#network settings
-NET= -l 29999:beast -l 47806:asavr  -c localhost:30004:beast
 ```
 
 **If you are using the piaware sd-card image, remove `-c localhost:30004:beast` in the last line of the configuration.**
@@ -203,7 +214,7 @@ Sample command line to start airpsy_adsb:
 ```
 sudo nice -n -19 -- /usr/local/bin/airspy_adsb -l 29999:beast -c localhost:30104:beast -v -m 12 -f 1 -g 21
 ```
-Add `-b` to enable the bias tee if necessary.
+Add `-b` to enable the bias tee if necessary. (50 mA current draw maximum, the rtl-sdr LNA will lead to extra heat in the airspy, not recommended)
 Adjust the gain by changing the number after `-g`.
 You don't need to change any other options.
 
@@ -212,7 +223,7 @@ Refer to the programs help to see what the options mean if you are curious:
 airspy_adsb -h
 ```
 
-`-m 20` can yield better results than `-m 12` but is not recommended for the Raspberry Pi as the USB can be too slow to handle the amount of data properly.
+`-m 20` can yield better results than `-m 12` but is not recommended for the Raspberry Pi as the USB can be too slow to handle the amount of data properly. This is not officially supported for the Airspy Mini but can work, extra cooling is recommended though.
 (even on the newest Raspberry Pi 3B+ -m20 is not recommended, testing has shown problems with MLAT when the message rate exceeds 1600) (https://discussions.flightaware.com/t/checking-for-lost-packages-from-airspy/44638)
 
 
