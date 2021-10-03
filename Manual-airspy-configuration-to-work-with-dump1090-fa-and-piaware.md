@@ -3,7 +3,8 @@ https://discussions.flightaware.com/t/howto-airspy-mini-and-airspy-r2-piaware-du
 
 In case your Airspy was purchased earlier than 2017, you will probably need to update its firmware, see the note in regards to ADS-B on the quick start page: https://airspy.com/quickstart/
 
-It's best to use dump1090-fa with this guide, in case it isn't yet installed, use these commands to install it:
+It's best to use readsb with this guide, in case it isn't yet installed, install it:
+https://github.com/wiedehopf/adsb-scripts/wiki/Automatic-installation-for-readsb
 ```
 wget http://flightaware.com/adsb/piaware/files/packages/pool/piaware/p/piaware-support/piaware-repository_3.6.3_all.deb
 sudo dpkg -i piaware-repository_3.6.3_all.deb
